@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Torkul — Konoba & agriturizam · Sveti Filip i Jakov</title>
+<meta name="description" content="Torkul — heritage konoba u Svetom Filipu i Jakovu. Maslinovo ulje, vino, riba s gradela i janjetina ispod peke. Okus dalmatinske zemlje, od preše do stola." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parch:#F4EEDF;
+    --parch-2:#EBE2CD;
+    --olive:#5B6B3A;
+    --olive-dk:#404C29;
+    --wine:#7C2A33;
+    --terra:#B66A3F;
+    --char:#2A2622;
+    --char-soft:#4A433B;
+    --line:rgba(42,38,34,.16);
+    --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--parch);
+    color:var(--char);
+    font-family:'DM Sans',sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* subtle paper grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.12;letter-spacing:.01em}
+  .italic{font-style:italic}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--wine);font-weight:500}
+  .muted{color:var(--char-soft)}
+
+  /* HEADER */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;transition:background .5s ease,padding .5s ease,box-shadow .5s ease;
+  }
+  header.scrolled{background:rgba(244,238,223,.92);backdrop-filter:blur(10px);padding:12px 28px;box-shadow:0 1px 0 var(--line)}
+  .brand{font-family:'Cormorant Garamond',serif;font-size:1.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--char)}
+  .brand small{display:block;font-family:'DM Sans';font-size:.56rem;letter-spacing:.42em;color:var(--wine);margin-top:1px}
+  nav.links{display:flex;gap:30px;align-items:center}
+  nav.links a{font-size:.82rem;letter-spacing:.08em;color:var(--char-soft);transition:color .3s}
+  nav.links a:hover{color:var(--wine)}
+  .btn-res{
+    font-family:'DM Sans';font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+    border:1px solid var(--olive);color:var(--olive-dk);padding:10px 20px;border-radius:2px;
+    transition:background .35s,color .35s;white-space:nowrap;
+  }
+  .btn-res:hover{background:var(--olive);color:var(--parch)}
+  .menu-toggle{display:none;background:none;border:none;font-size:1.5rem;color:var(--char);cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:-2}
+  .hero-bg img{transform:scale(1.08)}
+  .hero-bg::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(42,38,34,.42) 0%,rgba(42,38,34,.12) 38%,rgba(42,38,34,.55) 100%);}
+  .hero-inner{position:relative;z-index:2;padding-bottom:9vh;color:var(--parch)}
+  .hero .eyebrow{color:#E9D9A8}
+  .hero h1{font-size:clamp(3rem,8.5vw,7rem);color:#F7F1E2;margin:.18em 0 .12em;text-shadow:0 2px 30px rgba(0,0,0,.3)}
+  .hero h1 .italic{color:#E9D9A8}
+  .hero p.tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.15rem,2.4vw,1.7rem);color:#EDE4D2;max-width:30ch}
+  .scrollcue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:3;color:#EDE4D2;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+  .scrollcue span{display:block;width:1px;height:38px;background:#EDE4D2;margin:8px auto 0;opacity:.5}
+
+  /* DIVIDER */
+  .divider{display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 0;color:var(--olive)}
+  .divider svg{flex:none}
+  .divider .ln{height:1px;width:min(120px,18vw);background:linear-gradient(90deg,transparent,var(--olive))}
+  .divider .ln.r{background:linear-gradient(90deg,var(--olive),transparent)}
+
+  section{position:relative;z-index:2}
+  .pad{padding:110px 0}
+  .pad-s{padding:78px 0}
+
+  /* MANIFEST */
+  .manifest{background:var(--parch-2);text-align:center}
+  .manifest h2{font-size:clamp(1.9rem,4vw,3rem);max-width:18ch;margin:.4em auto .5em}
+  .manifest .lead{max-width:60ch;margin:0 auto;font-size:1.06rem;color:var(--char-soft)}
+  .manifest .lead.italic{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--wine);margin-top:1.4em;line-height:1.5}
+
+  /* STORY */
+  .story-row{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-bottom:96px}
+  .story-row:last-child{margin-bottom:0}
+  .story-row.rev .txt{order:2}
+  .story-img{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px}
+  .story-img::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(42,38,34,.12);}
+  .story-img img{transition:transform 1.4s ease}
+  .story-row:hover .story-img img{transform:scale(1.05)}
+  .story h3{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:.2em 0 .5em;color:var(--olive-dk)}
+  .story p{color:var(--char-soft);margin-bottom:1em}
+  .story p:last-child{margin-bottom:0}
+
+  /* MENU */
+  .menu{background:var(--char);color:var(--parch)}
+  .menu .eyebrow{color:#C9A24A}
+  .menu h2{color:#F2EAD6;font-size:clamp(2rem,4.4vw,3.2rem);text-align:center;margin:.35em 0 .2em}
+  .menu .sub{text-align:center;color:#B7AC97;max-width:52ch;margin:0 auto 58px;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.25rem}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 72px}
+  .mcat{margin-bottom:30px}
+  .mcat>h4{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:1.5rem;color:#C9A24A;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(201,162,74,.28)}
+  .mitem{margin-bottom:20px}
+  .mitem .nm{font-family:'Cormorant Garamond',serif;font-size:1.32rem;color:#F2EAD6;letter-spacing:.01em}
+  .mitem .ds{font-size:.92rem;color:#A89C86;margin-top:2px;line-height:1.55}
+  .menu-note{text-align:center;margin-top:44px;color:#8E836F;font-size:.86rem;letter-spacing:.04em}
+
+  /* SENSORY STRIP */
+  .sensory{background:var(--olive-dk);color:var(--parch);text-align:center}
+  .sensory blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.4;max-width:24ch;margin:0 auto;color:#EDE4CC}
+  .sensory cite{display:block;margin-top:22px;font-style:normal;font-family:'DM Sans';font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:#C9D0A8}
+
+  /* GALLERY */
+  .gallery h2{text-align:center;font-size:clamp(2rem,4.4vw,3rem);color:var(--olive-dk);margin:.3em 0 .5em}
+  .gal-sub{text-align:center;color:var(--char-soft);max-width:44ch;margin:0 auto 50px}
+  .gal-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:180px;gap:14px}
+  .gal-grid figure{position:relative;overflow:hidden;border-radius:2px}
+  .gal-grid img{transition:transform 1.2s ease}
+  .gal-grid figure:hover img{transform:scale(1.07)}
+  .gal-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#F4EEDF;
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;
+    background:linear-gradient(0deg,rgba(20,16,12,.7),transparent);opacity:0;transform:translateY(8px);transition:.4s}
+  .gal-grid figure:hover figcaption{opacity:1;transform:translateY(0)}
+  .g1{grid-column:span 7;grid-row:span 2}
+  .g2{grid-column:span 5;grid-row:span 1}
+  .g3{grid-column:span 5;grid-row:span 1}
+  .g4{grid-column:span 4;grid-row:span 1}
+  .g5{grid-column:span 4;grid-row:span 1}
+  .g6{grid-column:span 4;grid-row:span 1}
+
+  /* VISIT */
+  .visit{background:var(--parch-2)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:stretch}
+  .visit h2{font-size:clamp(1.9rem,4vw,2.8rem);color:var(--olive-dk);margin-bottom:.4em}
+  .info-block{margin-bottom:26px}
+  .info-block .lbl{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--wine);margin-bottom:6px}
+  .info-block p{color:var(--char-soft)}
+  .info-block a{color:var(--olive-dk);border-bottom:1px solid var(--line)}
+  .hours-line{display:flex;justify-content:space-between;max-width:340px;padding:7px 0;border-bottom:1px dotted var(--line)}
+  .hours-line span:first-child{color:var(--char)}
+  .hours-line span:last-child{color:var(--char-soft)}
+  .map-frame{position:relative;min-height:380px;border-radius:2px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+  .map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.18) saturate(.9)}
+  .res-cta{margin-top:14px}
+  .res-cta a{display:inline-block;background:var(--wine);color:var(--parch);padding:14px 30px;border-radius:2px;
+    font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;transition:background .35s}
+  .res-cta a:hover{background:#651f27}
+
+  /* FOOTER */
+  footer{background:var(--char);color:var(--parch);padding:80px 0 36px;text-align:center}
+  footer .brand{color:#F2EAD6;font-size:2rem;margin-bottom:10px}
+  footer .brand small{color:#C9A24A}
+  footer .ftag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:#B7AC97;max-width:34ch;margin:14px auto 30px}
+  footer .frow{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;font-size:.88rem}
+  footer .frow a{color:#D8CFBC;border-bottom:1px solid transparent;transition:.3s}
+  footer .frow a:hover{border-color:#C9A24A;color:#F2EAD6}
+  footer .fline{height:1px;background:rgba(201,162,74,.22);max-width:340px;margin:0 auto 24px}
+  footer .copy{font-size:.74rem;letter-spacing:.06em;color:#8E836F}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1.1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:880px){
+    nav.links{display:none}
+    .menu-toggle{display:block}
+    .story-row,.story-row.rev .txt{grid-template-columns:1fr;order:0;gap:30px}
+    .story-row{margin-bottom:62px}
+    .menu-grid{grid-template-columns:1fr;gap:0 0}
+    .visit-grid{grid-template-columns:1fr;gap:40px}
+    .gal-grid{grid-auto-rows:140px}
+    .g1{grid-column:span 12;grid-row:span 2}
+    .g2,.g3{grid-column:span 6}
+    .g4,.g5,.g6{grid-column:span 6}
+    .pad{padding:80px 0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1!important;transform:none!important;transition:none}
+    .hero-bg img,.story-img img,.gal-grid img{transition:none}
+    *{scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <a href="#top" class="brand">Torkul<small>Konoba · Agriturizam</small></a>
+  <nav class="links">
+    <a href="#prica">Naša priča</a>
+    <a href="#jelovnik">Jelovnik</a>
+    <a href="#galerija">Galerija</a>
+    <a href="#posjeta">Posjeta</a>
+  </nav>
+  <a href="#posjeta" class="btn-res">Rezerviraj stol</a>
+  <button class="menu-toggle" aria-label="Izbornik" id="mtoggle">☰</button>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1601379329542-31c59d0a4f76?q=80&w=2000&auto=format&fit=crop" alt="Maslinik u zlatnom svjetlu predvečerja" />
+  </div>
+  <div class="hero-inner wrap">
+    <p class="eyebrow">Sveti Filip i Jakov · Dalmacija</p>
+    <h1>Od <span class="italic">preše</span><br>do stola</h1>
+    <p class="tag">Torkul — stara preša koja je iz maslina cijedila ulje, a iz grožđa vino. Naša priča i danas teče istim putem: od zemlje, do vašega stola.</p>
+  </div>
+  <div class="scrollcue">Zađite<span></span></div>
+</section>
+
+<div class="divider" style="padding-top:40px">
+  <span class="ln"></span>
+  <svg width="58" height="22" viewBox="0 0 58 22" fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M29 11 C20 4 9 5 2 11 C9 17 20 18 29 11Z"/><path d="M29 11 C38 4 49 5 56 11 C49 17 38 18 29 11Z"/>
+    <circle cx="29" cy="11" r="2.4" fill="currentColor" stroke="none"/>
+  </svg>
+  <span class="ln r"></span>
+</div>
+
+<!-- MANIFEST -->
+<section class="manifest pad">
+  <div class="wrap reveal">
+    <p class="eyebrow">Naš torkul</p>
+    <h2>Ime nam je dala stara preša</h2>
+    <p class="lead">Torkul je teški drveni vijak kojim su naši pradjedovi iz maslina cijedili ulje, a iz grožđa vino — srce svake dalmatinske obitelji. Po njemu nosimo ime i po njemu živimo: strpljivo, rukama, iz onoga što zemlja daruje.</p>
+    <p class="lead italic">Maslinovo ulje i vino nisu sastojci — oni su početak svega što stavljamo pred vas.</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story pad" id="prica">
+  <div class="wrap">
+    <div class="divider" style="margin-bottom:64px">
+      <span class="ln"></span>
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="15" cy="15" r="6"/><circle cx="15" cy="15" r="12"/></svg>
+      <span class="ln r"></span>
+    </div>
+    <div class="story-row reveal">
+      <div class="txt">
+        <p class="eyebrow">Maslinik</p>
+        <h3>Stabla starija od nas</h3>
+        <p>Naše masline rastu na škrtoj, kamenitoj zemlji iznad Svetoga Filipa i Jakova — neka su stabla starija od svih nas zajedno. Beremo ih ručno, u kasnu jesen, i istoga dana nosimo na prešu.</p>
+        <p>To rano, zeleno ulje — gusto, peckavo, mirisa svježe pokošene trave — temelj je gotovo svakog jela u Torkulu.</p>
+      </div>
+      <div class="story-img"><img src="https://images.unsplash.com/photo-1445264718234-a623be589d37?q=80&w=1400&auto=format&fit=crop" alt="Maslinovo ulje i grane masline" /></div>
+    </div>
+    <div class="story-row rev reveal">
+      <div class="txt">
+        <p class="eyebrow">Vinograd</p>
+        <h3>Vino kao dio razgovora</h3>
+        <p>Iz našega vinograda i od provjerenih susjeda-vinara dolaze domaće kapljice — plavina, babić, debit i maraština. Vino kod nas nije dodatak jelu nego njegov ravnopravni sudionik.</p>
+        <p>Posjednite za stol, natočimo vam čašu i ispričamo odakle dolazi — kao što se to oduvijek radilo u dalmatinskoj konobi.</p>
+      </div>
+      <div class="story-img"><img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=1400&auto=format&fit=crop" alt="Vinograd i grožđe u predvečerje" /></div>
+    </div>
+    <div class="story-row reveal">
+      <div class="txt">
+        <p class="eyebrow">Generacije</p>
+        <h3>Recepti koji se ne zapisuju</h3>
+        <p>Ono što kuhamo nije izmišljeno jučer. Janjetina ispod peke, riba s gradela, domaća tjestenina i pašticada — recepti su to koji su prelazili s bake na majku, s majke na nas, više usmeno nego na papiru.</p>
+        <p>U Torkulu ih čuvamo onakvima kakvi jesu: jednostavni, pošteni i strpljivi.</p>
+      </div>
+      <div class="story-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1400&auto=format&fit=crop" alt="Topli stol s domaćim jelima" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu pad" id="jelovnik">
+  <div class="wrap reveal">
+    <p class="eyebrow" style="text-align:center">Jelovnik</p>
+    <h2>S polja i s mora</h2>
+    <p class="sub">Sezonska kuhinja koja počinje od maslinova ulja i vina, a završava na žaru i ispod peke. Jelovnik se mijenja s onim što zemlja i more daju.</p>
+    <div class="menu-grid">
+      <div>
+        <div class="mcat">
+          <h4>Za početak</h4>
+          <div class="mitem"><div class="nm">Domaće maslinovo ulje i kruh ispod peke</div><div class="ds">Naše rano berbano ulje, morska sol i topli kruh — najjednostavnije, a najistinitije.</div></div>
+          <div class="mitem"><div class="nm">Pršut i ovčji sir s maslinama</div><div class="ds">Dalmatinski pršut sušen na buri, zreli sir i naše marinirane masline.</div></div>
+          <div class="mitem"><div class="nm">Marinirani inćuni s mladim uljem</div><div class="ds">Slani srdeleni filet, kapari, peršin i kapljica octa od domaćega vina.</div></div>
+        </div>
+        <div class="mcat">
+          <h4>S mora</h4>
+          <div class="mitem"><div class="nm">Riba s gradela</div><div class="ds">Svježi ulov dana, pečen na žaru, preliven uljem, češnjakom i peršinom.</div></div>
+          <div class="mitem"><div class="nm">Brodet od bijele ribe</div><div class="ds">Sporo kuhan u domaćoj rajčici i vinu, poslužen s palentom.</div></div>
+          <div class="mitem"><div class="nm">Crni rižot od sipe</div><div class="ds">Kremast, mastan od svoga ulja, s mrvom mladoga sira na vrhu.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="mcat">
+          <h4>S polja i žara</h4>
+          <div class="mitem"><div class="nm">Janjetina ispod peke</div><div class="ds">Pečena polako pod pekom, s krumpirom koji upija sve sokove. Naručuje se unaprijed.</div></div>
+          <div class="mitem"><div class="nm">Pašticada s domaćim njokima</div><div class="ds">Govedina marinirana u vinu i začinima, kuhana satima, kako se to nekad radilo.</div></div>
+          <div class="mitem"><div class="nm">Žar s vrta</div><div class="ds">Sezonsko povrće s našega vrta, pečeno na gradelama i začinjeno uljem i ružmarinom.</div></div>
+        </div>
+        <div class="mcat">
+          <h4>Za kraj · uz vino</h4>
+          <div class="mitem"><div class="nm">Rožata po starinski</div><div class="ds">Domaća krema s karamelom i mirisom ruže, kakvu su pravile naše none.</div></div>
+          <div class="mitem"><div class="nm">Smokve u vinu</div><div class="ds">Sušene smokve kuhane u crnom vinu i začinima, s kapljicom ulja.</div></div>
+          <div class="mitem"><div class="nm">Domaće rakije i desertno vino</div><div class="ds">Travarica, smokovača i prošek — kraj objeda kakav dolikuje konobi.</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="menu-note">Jelovnik je sezonski i ovisi o dnevnoj berbi i ulovu. Za janjetinu ispod peke i veće stolove molimo najavu unaprijed.</p>
+  </div>
+</section>
+
+<!-- SENSORY -->
+<section class="sensory pad-s">
+  <div class="wrap reveal">
+    <blockquote>„Najbolje ulje je ono koje još pamti svjetlo dana u kojem je ubrano.”</blockquote>
+    <cite>— iz naše konobe</cite>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery pad" id="galerija">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" style="text-align:center">Galerija</p>
+      <h2>Toplina zemlje i stola</h2>
+      <p class="gal-sub">Maslinik, kamen, drvena preša i jela koja iz njih nastaju.</p>
+    </div>
+    <div class="gal-grid reveal">
+      <figure class="g1"><img src="https://images.unsplash.com/photo-1474440692490-2e83ae13ba29?q=80&w=1600&auto=format&fit=crop" alt="Maslinik u zlatnom svjetlu"><figcaption>Maslinik u predvečerje</figcaption></figure>
+      <figure class="g2"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=1000&auto=format&fit=crop" alt="Stara drvena preša"><figcaption>Stari torkul</figcaption></figure>
+      <figure class="g3"><img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?q=80&w=1000&auto=format&fit=crop" alt="Vino se toči u čašu"><figcaption>Domaća kapljica</figcaption></figure>
+      <figure class="g4"><img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?q=80&w=900&auto=format&fit=crop" alt="Riba na žaru"><figcaption>S gradela</figcaption></figure>
+      <figure class="g5"><img src="https://images.unsplash.com/photo-1452696193712-6cabf5103b63?q=80&w=900&auto=format&fit=crop" alt="Dalmatinski kamen i zelenilo"><figcaption>Kamen i zelen</figcaption></figure>
+      <figure class="g6"><img src="https://images.unsplash.com/photo-1559561853-08451507cbe7?q=80&w=900&auto=format&fit=crop" alt="Domaći kruh i ulje"><figcaption>Kruh i ulje</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit pad" id="posjeta">
+  <div class="wrap">
+    <div class="visit-grid">
+      <div class="reveal">
+        <p class="eyebrow">Posjeta</p>
+        <h2>Nađite nas u Svetom Filipu i Jakovu</h2>
+        <div class="info-block">
+          <div class="lbl">Adresa</div>
+          <p>Sveti Filip i Jakov, Zadarska županija<br>Dalmatinska rivijera, nadomak Biograda na Moru</p>
+        </div>
+        <div class="info-block">
+          <div class="lbl">Rezervacije</div>
+          <p><a href="tel:+385913323811">+385 91 332 3811</a><br><a href="mailto:torkulfj@gmail.com">torkulfj@gmail.com</a></p>
+        </div>
+        <div class="info-block">
+          <div class="lbl">Radno vrijeme</div>
+          <div class="hours-line"><span>Ponedjeljak — Petak</span><span>12:00 — 23:00</span></div>
+          <div class="hours-line"><span>Subota — Nedjelja</span><span>11:00 — 24:00</span></div>
+          <div class="hours-line"><span>Izvan sezone</span><span>uz najavu</span></div>
+        </div>
+        <div class="res-cta"><a href="tel:+385913323811">Rezerviraj stol</a></div>
+      </div>
+      <div class="map-frame reveal">
+        <iframe src="https://maps.google.com/maps?q=Torkul+Sveti+Filip+i+Jakov&output=embed" loading="lazy" title="Torkul na karti — Sveti Filip i Jakov"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Torkul<small>Konoba · Agriturizam</small></div>
+    <p class="ftag">Od preše do stola — okus dalmatinske zemlje u Svetom Filipu i Jakovu.</p>
+    <div class="frow">
+      <a href="#prica">Naša priča</a>
+      <a href="#jelovnik">Jelovnik</a>
+      <a href="#galerija">Galerija</a>
+      <a href="tel:+385913323811">+385 91 332 3811</a>
+      <a href="mailto:torkulfj@gmail.com">torkulfj@gmail.com</a>
+    </div>
+    <div class="fline"></div>
+    <p class="copy">© 2026 Torkul · Sveti Filip i Jakov · Sva prava pridržana</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Header scroll state
+  var header = document.getElementById('header');
+  function onScroll(){ if(window.scrollY>40) header.classList.add('scrolled'); else header.classList.remove('scrolled'); }
+  window.addEventListener('scroll', onScroll); onScroll();
+
+  // Mobile menu (simple anchor scroll; nav hidden, toggle scrolls to sections)
+  document.getElementById('mtoggle').addEventListener('click', function(){
+    var t = document.getElementById('jelovnik');
+    if(window.__lenis){ window.__lenis.scrollTo(t,{offset:-60}); } else { t.scrollIntoView({behavior: reduce?'auto':'smooth'}); }
+  });
+
+  if(reduce){
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+    return;
+  }
+
+  // Lenis snappy
+  var lenis = new Lenis({lerp:0.2, wheelMultiplier:1, smoothWheel:true, syncTouch:false});
+  window.__lenis = lenis;
+  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+
+  if(window.gsap && window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    lenis.on('scroll', ScrollTrigger.update);
+
+    // Reveal
+    document.querySelectorAll('.reveal').forEach(function(el){
+      ScrollTrigger.create({trigger:el, start:'top 86%', once:true,
+        onEnter:function(){ el.classList.add('in'); }});
+    });
+
+    // Hero parallax (light scrub, no pin)
+    gsap.to('.hero-bg img',{yPercent:14, ease:'none',
+      scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:0.4}});
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+
+  // Smooth anchor links via Lenis
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id.length>1){ var t=document.querySelector(id); if(t){ e.preventDefault(); lenis.scrollTo(t,{offset:-60}); } }
+    });
+  });
+})();
+</script>
+</body>
+</html>
